@@ -1,3 +1,4 @@
+import { LanguageProvider, useLanguage } from "./studio/language";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { NotFound, RoutePosition, SiteFooter, SiteHeader } from "./studio/Studio";
 import { Home, Services, ServiceDetail } from "./studio/Services";
@@ -8,6 +9,7 @@ import { metadataFor } from "./studio/metadata";
 import useDocumentSEO from "./hooks/useDocumentSEO";
 
 function Layout() {
+  const { t } = useLanguage();
   const { pathname } = useLocation();
   useDocumentSEO(metadataFor(pathname));
   return <>
@@ -17,7 +19,7 @@ function Layout() {
       event.preventDefault();
       main.focus({ preventScroll: true });
       main.scrollIntoView();
-    }}>Skip to content</a>
+    }}>{t("Skip to content", "本文へ移動")}</a>
     <div id="site-top" />
     <SiteHeader />
     <main id="main-content" tabIndex={-1}>
@@ -41,5 +43,5 @@ function Layout() {
 }
 
 export default function App() {
-  return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Layout /></BrowserRouter>;
+  return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><LanguageProvider><Layout /></LanguageProvider></BrowserRouter>;
 }

@@ -255,8 +255,8 @@
       ],
       "proof": null,
       "related": [
-        "websites",
-        "dashboards"
+        "growth-marketing",
+        "websites"
       ],
       "faq": [
         {
@@ -270,6 +270,98 @@
       ],
       "path": "/services/visibility",
       "ctaPath": "/engage?service=visibility"
+    },
+    {
+      "slug": "business-operations",
+      "number": "07",
+      "group": "business",
+      "title": "Business operations",
+      "h1": "Spend less time chasing day-to-day work.",
+      "fit": "For small teams managing bookings, tasks, and customer follow-ups across chats, spreadsheets, or paper.",
+      "problem": "When schedules and responsibilities live in different places, it’s easy to lose time checking who’s doing what. Start with the workflow that causes the most delays.",
+      "deliverables": [
+        "Workflow review and a prioritized plan for what to simplify",
+        "Shared schedules, task assignments, and handoff checklists",
+        "Customer follow-up tracking and reminders, with automation where it fits"
+      ],
+      "examples": [
+        "A shared calendar for appointments and staff availability",
+        "A task board showing who owns each job and when it’s due",
+        "A tracker for enquiries that still need a reply"
+      ],
+      "steps": [
+        "Identify which routine regularly takes more time than it should",
+        "Agree on who owns each step and where the work is tracked",
+        "Pilot the new workflow with a real job and check where it still gets stuck"
+      ],
+      "diagram": [
+        "Schedule work",
+        "Assign an owner",
+        "Follow up"
+      ],
+      "proof": null,
+      "related": [
+        "web-apps",
+        "dashboards"
+      ],
+      "faq": [
+        {
+          "question": "Can we start with the tools we already use?",
+          "answer": "Yes. We’ll check whether your calendar, spreadsheets, or task tools can support the new process before discussing a custom build."
+        },
+        {
+          "question": "Can I start with one part of the business?",
+          "answer": "Yes. Choose a recurring problem, such as missed follow-ups or double bookings, and use it to test the approach before expanding it."
+        }
+      ],
+      "path": "/services/business-operations",
+      "ctaPath": "/engage?service=business-operations"
+    },
+    {
+      "slug": "growth-marketing",
+      "number": "08",
+      "group": "business",
+      "title": "Growth & marketing",
+      "h1": "Make it easier to find your business and get in touch.",
+      "fit": "For local businesses that want to improve their online presence, attract enquiries, or test a paid campaign.",
+      "problem": "A customer might find you through Google Maps, a review, or an ad. Make sure each path leads to accurate information and a clear next step, then track which paths generate enquiries.",
+      "deliverables": [
+        "Google Business Profile and Maps review, with updates to hours, categories, services, and links where needed",
+        "A way to ask real customers for honest reviews and respond to feedback",
+        "Scoped paid advertising support, campaign landing pages, and enquiry tracking"
+      ],
+      "examples": [
+        "Update a shop’s Maps listing and make its directions and contact options easier to find",
+        "Add a post-visit review request and prepare response templates",
+        "Plan or set up a small Google Ads pilot with an agreed budget and an enquiry goal"
+      ],
+      "steps": [
+        "Review where customers find you and check your current listing, website, and enquiry flow",
+        "Fix gaps and choose which marketing channel to test first",
+        "Measure calls, bookings, or enquiries where tracking is available and review what to adjust"
+      ],
+      "diagram": [
+        "Find the business",
+        "Read reviews",
+        "Get in touch"
+      ],
+      "proof": null,
+      "related": [
+        "visibility",
+        "websites"
+      ],
+      "faq": [
+        {
+          "question": "How are advertising fees and spend handled?",
+          "answer": "Ad spend is separate. We’ll agree on the platform, campaign setup, ongoing management, and budget before any ads go live."
+        },
+        {
+          "question": "Can you guarantee higher rankings or more five-star reviews?",
+          "answer": "Rankings and ratings are independently determined. I can improve the accuracy of your listing and help set up an honest review process for real customers."
+        }
+      ],
+      "path": "/services/growth-marketing",
+      "ctaPath": "/engage?service=growth-marketing"
     }
   ]
 }

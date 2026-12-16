@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import { useEffect, useRef, useState } from "react";
 
 const storageKey = "ayush-art-motion";
@@ -5,6 +6,7 @@ const finePointer = "(min-width: 768px) and (hover: hover) and (pointer: fine)";
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
 export default function HeroArt() {
+  const { t } = useLanguage();
   const stage = useRef(null);
   const [preferences, setPreferences] = useState({ eligible: false, reduced: true });
   const [enabled, setEnabled] = useState(() => {
@@ -104,21 +106,21 @@ export default function HeroArt() {
       <div className="art-brush" aria-hidden="true" />
       <div className="art-shadow" aria-hidden="true" />
       <div className="art-sculpture">
-        {fallback ? <img src="/art/kabuto-fallback.svg" width="860" height="860" alt="Gold kabuto-inspired helmet sculpture" /> :
+        {fallback ? <img src="/art/kabuto-fallback.svg" width="860" height="860" alt={t("Gold kabuto-inspired helmet sculpture", "金色の兜をモチーフにした彫刻")} /> :
           <picture>
             <source media="(max-width: 767px)" srcSet="/art/kabuto-mobile.webp" />
-            <img src="/art/kabuto.webp" width="860" height="860" fetchPriority="high" alt="Gold kabuto-inspired helmet sculpture" onError={() => setFallback(true)} />
+            <img src="/art/kabuto.webp" width="860" height="860" fetchPriority="high" alt={t("Gold kabuto-inspired helmet sculpture", "金色の兜をモチーフにした彫刻")} onError={() => setFallback(true)} />
           </picture>}
         {active && <div className="art-highlight" aria-hidden="true" />}
       </div>
     </div>
     <figcaption className="art-caption">
-      <span>Kabuto study <span aria-hidden="true">/</span> Brass &amp; lacquer</span>
-      {preferences.eligible && !fallback && <button type="button" className="motion-toggle" aria-label="Artwork motion" aria-pressed={active} disabled={preferences.reduced} onClick={() => {
+      <span>{t("Kabuto study / Brass & lacquer", "兜の習作／真鍮と漆")}</span>
+      {preferences.eligible && !fallback && <button type="button" className="motion-toggle" aria-label={t("Artwork motion", "作品の動き")} aria-pressed={active} disabled={preferences.reduced} onClick={() => {
         const next = !enabled;
         try { localStorage.setItem(storageKey, next ? "on" : "off"); } catch { /* Storage may be restricted. */ }
         setEnabled(next);
-      }}>Artwork motion <span>{preferences.reduced ? "Reduced" : active ? "On" : "Off"}</span></button>}
+      }}>{t("Artwork motion", "作品の動き")} <span>{preferences.reduced ? t("Reduced", "動きを軽減") : active ? t("On", "オン") : t("Off", "オフ")}</span></button>}
     </figcaption>
   </figure>;
 }
