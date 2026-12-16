@@ -5,7 +5,7 @@ import { useLanguage } from "./language";
 import { useEffect, useState } from "react";
 import DOMPurify from "dompurify";
 import { Link, useParams } from "react-router-dom";
-import { Arrow, Breadcrumb, Button, Chapter, ContactStrip, Diagram, NotFound, SectionHeader } from "./Studio";
+import { Arrow, Breadcrumb, Button, Chapter, Diagram, NotFound, SectionHeader } from "./Studio";
 import { banking, cases, featuredWork } from "./projects";
 import { getService } from "./services";
 import { githubProfile } from "./contact";
@@ -70,40 +70,34 @@ function EngineeringProjects() {
 
 export function Work() {
   const { t, language } = useLanguage();
-  return <>
-    <div className="frame page">
-      <Breadcrumb items={[{ label: t("Work", "制作実績") }]} />
-      <Chapter label={t("Selected work", "主な制作実績")} title={t("What I’ve built.", "これまで制作したもの")}><p>{t("Client websites, product development, and backend engineering. See the problem each project addresses and the work behind it.", "お客様のウェブサイトからプロダクト開発、バックエンドまで。それぞれの制作で取り組んだ課題をご紹介します。")}</p></Chapter>
-      <ProjectGrid heading="h2" projects={[...featuredWork, cases.find(project => project.slug === "trevonev")]} />
-      <EngineeringProjects />
-    </div>
-    <ContactStrip />
-  </>;
+  return <div className="frame page">
+    <Breadcrumb items={[{ label: t("Work", "制作実績") }]} />
+    <Chapter label={t("Selected work", "主な制作実績")} title={t("What I’ve built.", "これまで制作したもの")}><p>{t("Client websites, product development, and backend engineering. See the problem each project addresses and the work behind it.", "お客様のウェブサイトからプロダクト開発、バックエンドまで。それぞれの制作で取り組んだ課題をご紹介します。")}</p></Chapter>
+    <ProjectGrid heading="h2" projects={[...featuredWork, cases.find(project => project.slug === "trevonev")]} />
+    <EngineeringProjects />
+  </div>;
 }
 
 function CaseStudy({ project: source }) {
   const { t, language } = useLanguage();
   const project = localProject(source, language);
   const service = localService(getService(project.service), language);
-  return <>
-    <article className="frame page">
-      <Breadcrumb items={[{ label: t("Work", "制作実績"), to: "/systems" }, { label: project.title }]} />
-      <div className="detail-hero">
-        <Chapter label={project.kind} title={project.title}><p>{project.summary}</p><div className="actions"><Button href={project.link} secondary>{t("Visit the project", "プロジェクトを見る")} <Arrow diagonal /></Button></div></Chapter>
-        <Diagram caption="Project workflow" labels={project.workflow} />
+  return <article className="frame page">
+    <Breadcrumb items={[{ label: t("Work", "制作実績"), to: "/systems" }, { label: project.title }]} />
+    <div className="detail-hero">
+      <Chapter label={project.kind} title={project.title}><p>{project.summary}</p><div className="actions"><Button href={project.link} secondary>{t("Visit the project", "プロジェクトを見る")} <Arrow diagonal /></Button></div></Chapter>
+      <Diagram caption="Project workflow" labels={project.workflow} />
+    </div>
+    <div className="section case-columns">
+      <div className="case-copy">
+        <section><SectionHeader title={t("The problem", "課題")} /><p>{project.problem}</p></section>
+        <section><SectionHeader title={t("My contribution", "担当したこと")} /><p>{project.solution}</p></section>
+        <section><SectionHeader title={t("Evidence", "制作内容の確認")} /><p>{project.evidence}</p>{project.note && <Link to={project.note}>{t("Read the engineering note", "技術ノートを読む")} <Arrow /></Link>}</section>
       </div>
-      <div className="section case-columns">
-        <div className="case-copy">
-          <section><SectionHeader title={t("The problem", "課題")} /><p>{project.problem}</p></section>
-          <section><SectionHeader title={t("My contribution", "担当したこと")} /><p>{project.solution}</p></section>
-          <section><SectionHeader title={t("Evidence", "制作内容の確認")} /><p>{project.evidence}</p>{project.note && <Link to={project.note}>{t("Read the engineering note", "技術ノートを読む")} <Arrow /></Link>}</section>
-        </div>
-        <aside className="scope-card"><h2>{t("Tools and features", "使用技術と機能")}</h2><ul className="tag-list">{project.tech.map(item => <li key={item}>{item}</li>)}</ul><ul className="ruled-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul></aside>
-      </div>
-      <section className="section compact-section space-after"><SectionHeader title={t("Related service", "関連サービス")} /><div className="actions"><Link to={service.path}>{service.title} <Arrow /></Link><Button to={service.ctaPath}>{t("Discuss a similar project", "似たプロジェクトを相談する")} <Arrow /></Button><Link to="/systems">{t("Browse work", "制作実績を見る")}</Link></div></section>
-    </article>
-    <ContactStrip />
-  </>;
+      <aside className="scope-card"><h2>{t("Tools and features", "使用技術と機能")}</h2><ul className="tag-list">{project.tech.map(item => <li key={item}>{item}</li>)}</ul><ul className="ruled-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul></aside>
+    </div>
+    <section className="section compact-section space-after"><SectionHeader title={t("Related service", "関連サービス")} /><div className="actions"><Link to={service.path}>{service.title} <Arrow /></Link><Button to={service.ctaPath}>{t("Discuss a similar project", "似たプロジェクトを相談する")} <Arrow /></Button><Link to="/systems">{t("Browse work", "制作実績を見る")}</Link></div></section>
+  </article>;
 }
 
 async function getRepo(slug, signal) {
@@ -158,20 +152,17 @@ function Repository({ slug }) {
   const tags = [...Object.keys(info?.languages ?? {}), ...(info?.topics ?? [])];
   const source = isBanking ? banking.href : publicUrl(info?.url) ?? `${githubProfile}/${encodeURIComponent(slug)}`;
   const homepage = publicUrl(info?.homepage);
-  return <>
-    <article className="frame page space-after">
-      <Breadcrumb items={[{ label: t("Work", "制作実績"), to: "/systems" }, { label: title }]} />
-      <Chapter label={t("Backend & engineering work", "バックエンド・技術プロジェクト")} title={title}><p>{isBanking ? ledger.summary : info?.description}</p>
-        <div className="actions"><Button href={source} secondary>{t("View source", "ソースコードを見る")} <Arrow diagonal /></Button>{homepage && <Button href={homepage} secondary>{t("Visit the project", "プロジェクトを見る")} <Arrow diagonal /></Button>}</div>
-      </Chapter>
-      {isBanking && <Diagram caption="Project workflow" labels={ledger.workflow} />}
-      {result.loading && <p role="status">{t("Loading project details…", "詳細を読み込んでいます…")}</p>}
-      {result.unavailable && <p role="status">{t("GitHub details are unavailable right now. You can open the source on GitHub.", "詳細を読み込めませんでした。ソースコードはGitHubでご覧いただけます。")}</p>}
-      {tags.length > 0 && <ul className="tag-list">{[...new Set(tags)].map(item => <li key={item}>{item}</li>)}</ul>}
-      {info?.readmeHtml && <section className="compact-section"><SectionHeader title={t("Repository documentation", "リポジトリのドキュメント")} /><ReadingBody html={DOMPurify.sanitize(info.readmeHtml, { FORBID_TAGS: ["h1"], FORBID_ATTR: ["style"] })} /></section>}
-    </article>
-    <ContactStrip />
-  </>;
+  return <article className="frame page space-after">
+    <Breadcrumb items={[{ label: t("Work", "制作実績"), to: "/systems" }, { label: title }]} />
+    <Chapter label={t("Backend & engineering work", "バックエンド・技術プロジェクト")} title={title}><p>{isBanking ? ledger.summary : info?.description}</p>
+      <div className="actions"><Button href={source} secondary>{t("View source", "ソースコードを見る")} <Arrow diagonal /></Button>{homepage && <Button href={homepage} secondary>{t("Visit the project", "プロジェクトを見る")} <Arrow diagonal /></Button>}</div>
+    </Chapter>
+    {isBanking && <Diagram caption="Project workflow" labels={ledger.workflow} />}
+    {result.loading && <p role="status">{t("Loading project details…", "詳細を読み込んでいます…")}</p>}
+    {result.unavailable && <p role="status">{t("GitHub details are unavailable right now. You can open the source on GitHub.", "詳細を読み込めませんでした。ソースコードはGitHubでご覧いただけます。")}</p>}
+    {tags.length > 0 && <ul className="tag-list">{[...new Set(tags)].map(item => <li key={item}>{item}</li>)}</ul>}
+    {info?.readmeHtml && <section className="compact-section"><SectionHeader title={t("Repository documentation", "リポジトリのドキュメント")} /><ReadingBody html={DOMPurify.sanitize(info.readmeHtml, { FORBID_TAGS: ["h1"], FORBID_ATTR: ["style"] })} /></section>}
+  </article>;
 }
 
 export function WorkDetail() {

@@ -1,7 +1,7 @@
 import { useLanguage } from "./language";
 import { useEffect, useRef, useState } from "react";
+import { allowsArtworkMotion, artworkMotionKey } from "./motion-preference";
 
-const storageKey = "ayush-art-motion";
 const finePointer = "(min-width: 768px) and (hover: hover) and (pointer: fine)";
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
@@ -9,9 +9,7 @@ export default function HeroArt() {
   const { t } = useLanguage();
   const stage = useRef(null);
   const [preferences, setPreferences] = useState({ eligible: false, reduced: true });
-  const [enabled, setEnabled] = useState(() => {
-    try { return localStorage.getItem(storageKey) !== "off"; } catch { return true; }
-  });
+  const [enabled, setEnabled] = useState(allowsArtworkMotion);
   const [fallback, setFallback] = useState(false);
   const active = enabled && preferences.eligible && !preferences.reduced && !fallback;
 
@@ -118,7 +116,7 @@ export default function HeroArt() {
       <span>{t("Kabuto study / Brass & lacquer", "兜の習作／真鍮と漆")}</span>
       {preferences.eligible && !fallback && <button type="button" className="motion-toggle" aria-label={t("Artwork motion", "作品の動き")} aria-pressed={active} disabled={preferences.reduced} onClick={() => {
         const next = !enabled;
-        try { localStorage.setItem(storageKey, next ? "on" : "off"); } catch { /* Storage may be restricted. */ }
+        try { localStorage.setItem(artworkMotionKey, next ? "on" : "off"); } catch { /* Storage may be restricted. */ }
         setEnabled(next);
       }}>{t("Artwork motion", "作品の動き")} <span>{preferences.reduced ? t("Reduced", "動きを軽減") : active ? t("On", "オン") : t("Off", "オフ")}</span></button>}
     </figcaption>

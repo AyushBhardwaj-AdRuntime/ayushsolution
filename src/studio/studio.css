@@ -146,18 +146,14 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
 .faq summary { cursor: pointer; min-height: var(--ink-hit); font-weight: 650; padding: 14px 5px; }
 .faq details p { color: var(--ink-muted); padding: 0 5px 16px; }
 
-.contact-strip, .site-footer { color: var(--ink-on-dark); background: var(--ink-dark); }
-.contact-strip :focus-visible, .site-footer :focus-visible { outline-color: var(--ink-on-dark); }
-.contact-strip .eyebrow { color: var(--ink-on-dark-muted); margin-bottom: 10px; }
-.contact-strip a:not(.button):hover, .site-footer a:not(.button):hover { color: var(--ink-on-dark); }
-.contact-strip .button, .site-footer .seal { border: 1px solid #df7267; }
-.strip-layout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-block: 40px; }
-.site-footer { border-top: 1px solid #61594e; padding-block: clamp(38px, 6vw, 75px) 22px; }
-.footer-lead, .footer-brand { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-.footer-lead { border-bottom: 1px solid #61594e; padding-bottom: 26px; }
-.footer-lead h2 { font-size: clamp(28px, 3vw, 44px); }
-:is(.site-footer,.contact-strip,.shoji-panel) .button--secondary { color: var(--ink-on-dark); border-color: var(--ink-on-dark-muted); }
-:is(.site-footer,.contact-strip,.shoji-panel) .button--secondary:hover { background: var(--ink-on-dark); color: var(--ink-dark); }
+.site-footer { color: var(--ink-on-dark); background: var(--ink-dark); }
+.site-footer :focus-visible { outline-color: var(--ink-on-dark); }
+.site-footer a:not(.button):hover { color: var(--ink-on-dark); }
+.site-footer .seal { border: 1px solid #df7267; }
+.footer-directory { padding-block: clamp(12px, 2vw, 27px) 22px; }
+.footer-brand { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.site-footer .button--secondary { color: var(--ink-on-dark); border-color: var(--ink-on-dark-muted); }
+.site-footer .button--secondary:hover { background: var(--ink-on-dark); color: var(--ink-dark); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--grid-gap); padding: 23px 0; }
 .footer-grid h3 { font: .75rem/1.5 var(--ink-mono); text-transform: uppercase; letter-spacing: .12em; }
 .footer-grid ul { padding: 0; list-style: none; margin-top: 8px; }
@@ -166,10 +162,63 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
 .footer-brand { border-top: 1px solid #61594e; padding-top: 19px; }
 .footer-brand > span { color: var(--ink-on-dark-muted); font-size: .875rem; }
 
-.enquiry-grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--grid-gap); align-items: start; }
+.enquiry-page {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink-paper);
+}
+.enquiry-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: clamp(430px, 53vw, 760px);
+  background:
+    linear-gradient(0deg, var(--ink-paper), transparent 50%),
+    linear-gradient(90deg, var(--ink-paper), #f6f2e8f0 25%, #f6f2e800 76%),
+    url("/art/enquiry-sumi-e.webp") right 40% / cover no-repeat;
+}
+.enquiry-grid {
+  --meadow-height: clamp(100px, 10vw, 152px);
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--grid-gap);
+  container-type: inline-size;
+}
 .mobile-email { display: none; }
 .enquiry-form, .scope-card { min-width: 0; padding: clamp(20px, 2.6vw, 32px); background: var(--ink-surface); border: 1px solid var(--ink-line); border-radius: var(--ink-radius); }
 .enquiry-form { border-top: 2px solid var(--ink-red); display: grid; gap: 17px; }
+.enquiry-grid > :is(.enquiry-form,.scope-card) {
+  position: relative;
+  padding-bottom: calc(var(--meadow-height) + 16px);
+  background: var(--ink-surface) linear-gradient(0deg, #f2e7d580, transparent 62%);
+}
+.enquiry-grid > .enquiry-form { align-content: start; }
+.enquiry-meadow {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--meadow-height);
+  overflow: hidden;
+  border-radius: 0 0 var(--ink-radius) var(--ink-radius);
+  pointer-events: none;
+}
+.enquiry-meadow-art {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 100cqw;
+  background: url("/art/enquiry-meadow.webp") center bottom / 100% 100% no-repeat;
+  transform-origin: center bottom;
+}
+.scope-card > .enquiry-meadow .enquiry-meadow-art { inset-inline: auto -1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .enquiry-meadow[data-seen="true"] .enquiry-meadow-art { animation: meadow-breeze 4.5s ease-in-out; }
+}
+@keyframes meadow-breeze {
+  0%, 100% { transform: none; }
+  28% { transform: skewX(-5deg); }
+  55% { transform: skewX(2deg); }
+  76% { transform: skewX(-1.5deg); }
+}
 .field-pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
 .field label { display: block; margin-bottom: 5px; font-weight: 650; }
 .field label span, .field-hint, .privacy, .scope-card p { color: var(--ink-muted); }
@@ -244,6 +293,7 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
   .hero-copy .actions { flex-direction: row; align-items: center; gap: 2px 16px; }
   .hero::after { margin-top: 10px; }
   .section-header, .service-grid, .business-services .service-grid, .project-grid, .detail-hero, .detail-lists, .step-grid, .enquiry-grid, .contact-lanes, .case-columns { grid-template-columns: minmax(0,1fr); }
+  .enquiry-meadow-art { width: 200%; }
   .detail-hero { padding-bottom: 20px; }
   .detail-hero .diagram { min-height: 165px; }
   .process-rows li { grid-template-columns: 29px minmax(0,1fr); gap: 8px 12px; }
@@ -287,6 +337,7 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
 .language-switch button[aria-pressed="true"] { color: var(--ink-red); border-bottom-color: var(--ink-red); }
 .shoji-panel {
   color: var(--ink-on-dark);
+  border-bottom: 1px solid #61594e;
   background: var(--ink-dark) linear-gradient(90deg, #1b1615 0%, #1b1615e8 27%, #1b161568 58%, transparent 76%);
   background-image: linear-gradient(90deg, #1b1615 0%, #1b1615e8 24%, #1b161552 54%, transparent 76%), url("/art/shoji.webp");
   background-position: center, right 54%;
@@ -296,7 +347,6 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
 .shoji-copy { min-height: clamp(370px, 35vw, 510px); display: grid; align-content: center; justify-items: start; padding-block: 48px; gap: 18px; }
 .shoji-copy h2 { max-width: 13ch; }
 .shoji-copy .eyebrow, .shoji-copy p { max-width: 36ch; color: var(--ink-on-dark); }
-.shoji-panel :focus-visible { outline-color: var(--ink-on-dark); }
 .source-link { color: var(--ink-red); font-size: .875rem; }
 .repo-count { margin-block: 15px; }
 @media (max-width: 767px) {
@@ -304,5 +354,12 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
   .header-layout { gap: 0 4px; }
   .menu-trigger { padding-inline: 6px; font-size: .85rem; }
   .header-layout .brand { gap: 5px; }
+  .enquiry-page::before {
+    height: 390px;
+    background:
+      linear-gradient(0deg, var(--ink-paper), #f6f2e890 72%),
+      linear-gradient(90deg, var(--ink-paper), #f6f2e82e),
+      url("/art/enquiry-sumi-e-mobile.webp") 76% top / cover no-repeat;
+  }
   .shoji-panel { background-image: linear-gradient(90deg, #1b1615f7, #1b1615bb 65%, #1b161566), url("/art/shoji-mobile.webp"); background-size: cover, cover; background-position: center, 62% center; }
 }
