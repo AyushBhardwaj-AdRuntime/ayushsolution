@@ -1,9 +1,9 @@
 import { localService } from "./services.ja";
 import { useLanguage } from "./language";
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useNavigationType } from "react-router-dom";
+import { Link, NavLink, useLocation, useMatch, useNavigationType } from "react-router-dom";
 import { contactEmail, githubProfile, linkedinProfile, projectEmail, whatsappUrl } from "./contact";
-import { services } from "./services";
+import { getService, services } from "./services";
 
 export function Button({ to, href, secondary = false, children, ...props }) {
   const className = `button${secondary ? " button--secondary" : ""}`;
@@ -141,15 +141,32 @@ export function ServiceGrid({ entries = services, heading = "h3" }) {
   return <div className="service-grid">{entries.map(service => <ServiceCard key={service.slug} service={service} heading={heading} />)}</div>;
 }
 
-export function ContactStrip({ service, title }) {
+function FooterEnquiry() {
   const { t } = useLanguage();
-  return <section className="contact-strip">
-    <div className="frame strip-layout">
-      <div><p className="eyebrow">{t("Project enquiries", "制作のご相談")}</p><h2>{title ?? t("Let’s talk about what you need.", "必要なサイトやツールについてお話ししましょう。")}</h2></div>
+  const { pathname, search, hash } = useLocation();
+  const service = getService(useMatch("/services/:slug")?.params.slug);
+  const onEnquiry = useMatch("/engage");
+  let destination = service?.ctaPath ?? "/engage";
+  let label = service ? t("Discuss this project", "このサービスについて相談する") : t("Start a project", "制作を相談する");
+  if (onEnquiry) {
+    destination = { pathname, search, hash: "#project-brief" };
+    label = t("Back to project brief", "ご相談フォームへ戻る");
+  }
+
+  return <section className="shoji-panel" aria-labelledby="footer-enquiry-title">
+    <div className="frame shoji-copy">
+      <p className="eyebrow">{t("Project enquiries", "制作のご相談")}</p>
+      <h2 id="footer-enquiry-title">{t("What would make your day-to-day easier?", "日々の仕事を、もっとスムーズに。")}</h2>
+      <p>{t("Tell me what you’re doing today and what you’d like to improve.", "今の仕事の進め方と、改善したいことをお聞かせください。")}</p>
       <div className="actions">
-        <Button to={service?.ctaPath ?? "/engage"}>{service ? t("Discuss this project", "このサービスについて相談する") : t("Start a project", "制作を相談する")} <Arrow /></Button>
+        <Button to={destination} onClick={onEnquiry && hash === "#project-brief" ? (event) => {
+          if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+          const brief = document.getElementById("project-brief");
+          brief?.focus({ preventScroll: true });
+          brief?.scrollIntoView();
+        } : undefined}>{label} <Arrow /></Button>
         <WhatsAppButton />
-        <a href={projectEmail}>{t("Email Ayush", "メールで問い合わせる")}</a>
       </div>
     </div>
   </section>;
@@ -158,8 +175,8 @@ export function ContactStrip({ service, title }) {
 export function SiteFooter() {
   const { t, language } = useLanguage();
   return <footer className="site-footer">
-    <div className="frame">
-      <div className="footer-lead"><h2>{t("Tell me what you need built.", "作りたいものをお聞かせください。")}</h2><Button to="/engage" secondary>{t("Start a project", "制作を相談する")} <Arrow /></Button></div>
+    <FooterEnquiry />
+    <div className="frame footer-directory">
       <div className="footer-grid">
         <div><h3>{t("Services", "サービス")}</h3><ul>{services.map(service => <li key={service.slug}><Link to={service.path}>{localService(service, language).title}</Link></li>)}</ul></div>
         <div><h3>{t("Work", "制作実績")}</h3><ul><li><Link to="/systems">{t("Selected work", "制作実績")}</Link></li><li><Link to="/blogs">{t("Engineering notes", "技術ノート")}</Link></li><li><Link to="/resume">{t("Résumé", "職務経歴書")}</Link></li></ul></div>
