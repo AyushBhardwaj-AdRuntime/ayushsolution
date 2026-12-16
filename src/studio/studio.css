@@ -92,6 +92,9 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
 .motion-toggle span { color: var(--ink-red); margin-left: .2em; }
 
 .service-grid, .project-grid, .step-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--grid-gap); }
+.business-services .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.business-services .service-card > a { border-top-width: 3px; }
+.business-services + .section { padding-top: clamp(36px, 5vw, 70px); }
 .service-card, .project-card { min-width: 0; }
 .service-card > a, .project-card > a { display: flex; flex-direction: column; height: 100%; min-width: 0; text-decoration: none; }
 .service-card > a { gap: 12px; padding: clamp(18px, 2vw, 27px); border: 1px solid var(--ink-line); border-top: 2px solid var(--ink-red); border-radius: 0 0 var(--ink-radius) var(--ink-radius); background: var(--ink-surface); transition: background var(--ink-quick), border-color var(--ink-quick); }
@@ -153,8 +156,8 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
 .footer-lead, .footer-brand { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .footer-lead { border-bottom: 1px solid #61594e; padding-bottom: 26px; }
 .footer-lead h2 { font-size: clamp(28px, 3vw, 44px); }
-.site-footer .button--secondary { color: var(--ink-on-dark); }
-.site-footer .button--secondary:hover { background: var(--ink-on-dark); color: var(--ink-dark); }
+:is(.site-footer,.contact-strip,.shoji-panel) .button--secondary { color: var(--ink-on-dark); border-color: var(--ink-on-dark-muted); }
+:is(.site-footer,.contact-strip,.shoji-panel) .button--secondary:hover { background: var(--ink-on-dark); color: var(--ink-dark); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--grid-gap); padding: 23px 0; }
 .footer-grid h3 { font: .75rem/1.5 var(--ink-mono); text-transform: uppercase; letter-spacing: .12em; }
 .footer-grid ul { padding: 0; list-style: none; margin-top: 8px; }
@@ -240,7 +243,7 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
   .hero-copy > p { margin-bottom: 11px; }
   .hero-copy .actions { flex-direction: row; align-items: center; gap: 2px 16px; }
   .hero::after { margin-top: 10px; }
-  .section-header, .service-grid, .project-grid, .detail-hero, .detail-lists, .step-grid, .enquiry-grid, .contact-lanes, .case-columns { grid-template-columns: minmax(0,1fr); }
+  .section-header, .service-grid, .business-services .service-grid, .project-grid, .detail-hero, .detail-lists, .step-grid, .enquiry-grid, .contact-lanes, .case-columns { grid-template-columns: minmax(0,1fr); }
   .detail-hero { padding-bottom: 20px; }
   .detail-hero .diagram { min-height: 165px; }
   .process-rows li { grid-template-columns: 29px minmax(0,1fr); gap: 8px 12px; }
@@ -258,4 +261,48 @@ button.text-link { border: 0; background: none; color: inherit; padding: 0; text
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   a:hover .arrow, a:focus-visible .arrow, button:hover .arrow { transform: none; }
+}
+
+@font-face {
+  font-family: "Studio Mincho";
+  src: url("/fonts/studio-mincho.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Studio Gothic";
+  src: url("/fonts/studio-gothic.woff") format("woff");
+  font-display: swap;
+}
+:root[lang="ja"] {
+  --ink-display: "Studio Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --ink-body: "Studio Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --ink-mono: "Studio Gothic", "Yu Gothic", monospace;
+}
+:lang(ja) :is(h1,h2,h3) { letter-spacing: .005em; line-height: 1.26; line-break: strict; }
+:lang(ja) .hero-title h1 { font-size: clamp(2.5rem, 3.85vw, 3.8rem); line-height: 1.25; }
+:lang(ja) .brand, :lang(ja) .seal { font-family: Georgia, serif; }
+.language-switch { display: flex; margin-inline-start: auto; align-items: center; }
+.language-switch button { min-height: 44px; padding-inline: 7px; color: var(--ink-muted); background: transparent; border: 0; border-bottom: 2px solid transparent; font-size: .75rem; }
+.language-switch button[lang="ja"] { font-family: "Studio Gothic", "Yu Gothic", sans-serif; }
+.language-switch button[aria-pressed="true"] { color: var(--ink-red); border-bottom-color: var(--ink-red); }
+.shoji-panel {
+  color: var(--ink-on-dark);
+  background: var(--ink-dark) linear-gradient(90deg, #1b1615 0%, #1b1615e8 27%, #1b161568 58%, transparent 76%);
+  background-image: linear-gradient(90deg, #1b1615 0%, #1b1615e8 24%, #1b161552 54%, transparent 76%), url("/art/shoji.webp");
+  background-position: center, right 54%;
+  background-size: cover, max(75%, 900px) auto;
+  background-repeat: no-repeat;
+}
+.shoji-copy { min-height: clamp(370px, 35vw, 510px); display: grid; align-content: center; justify-items: start; padding-block: 48px; gap: 18px; }
+.shoji-copy h2 { max-width: 13ch; }
+.shoji-copy .eyebrow, .shoji-copy p { max-width: 36ch; color: var(--ink-on-dark); }
+.shoji-panel :focus-visible { outline-color: var(--ink-on-dark); }
+.source-link { color: var(--ink-red); font-size: .875rem; }
+.repo-count { margin-block: 15px; }
+@media (max-width: 767px) {
+  .language-switch button { padding-inline: 5px; }
+  .header-layout { gap: 0 4px; }
+  .menu-trigger { padding-inline: 6px; font-size: .85rem; }
+  .header-layout .brand { gap: 5px; }
+  .shoji-panel { background-image: linear-gradient(90deg, #1b1615f7, #1b1615bb 65%, #1b161566), url("/art/shoji-mobile.webp"); background-size: cover, cover; background-position: center, 62% center; }
 }

@@ -1,3 +1,7 @@
+import { localProject } from "./work.ja";
+import { listPublicRepositories } from "./github-repositories";
+import { localService } from "./services.ja";
+import { useLanguage } from "./language";
 import { useEffect, useState } from "react";
 import DOMPurify from "dompurify";
 import { Link, useParams } from "react-router-dom";
@@ -8,7 +12,9 @@ import { githubProfile } from "./contact";
 import { ReadingBody } from "./Reading";
 
 export function ProjectGrid({ projects, heading: Heading = "h3" }) {
-  return <div className="project-grid">{projects.map((project, index) => {
+  const { t, language } = useLanguage();
+  return <div className="project-grid">{projects.map((source, index) => {
+    const project = localProject(source, language);
     const CardLink = project.href ? "a" : Link;
     return <article className="project-card" key={project.slug}>
       <CardLink {...(project.href ? { href: project.href } : { to: project.to })} aria-label={project.href ? `${project.title} on GitHub` : project.title}>
@@ -35,40 +41,39 @@ async function getRepos(signal) {
       if (signal.aborted) throw error;
     }
   }
-  const repos = await fetchJSON("https://api.github.com/users/AyushBhardwaj-AdRuntime/repos?per_page=100&sort=pushed&type=owner", signal);
-  return repos.filter(repo => !repo.private).map(repo => ({
-    slug: repo.name, title: repo.name, description: repo.description, category: repo.language,
-  }));
+  return listPublicRepositories({ signal });
 }
 
 function EngineeringProjects() {
+  const { t, language } = useLanguage();
   const [state, setState] = useState({ loading: true, repos: [] });
   useEffect(() => {
     const controller = new AbortController();
     getRepos(controller.signal).then(
       repos => { if (!controller.signal.aborted) setState({ loading: false, repos }); },
-      () => { if (!controller.signal.aborted) setState({ loading: false, repos: [] }); },
+      () => { if (!controller.signal.aborted) setState({ loading: false, repos: [], unavailable: true }); },
     );
     return () => controller.abort();
   }, []);
-  const excluded = [banking.slug, ...cases.map(project => project.slug)].map(value => value.toLowerCase());
-  const repos = state.repos.filter(repo => repo.slug && !excluded.includes(repo.slug.toLowerCase()));
+  const repos = state.repos;
   return <section className="section space-after">
-    <SectionHeader title="Engineering projects" description="Browse source code and notes from my public repositories." />
+    <SectionHeader title={t("Engineering projects", "GitHubの公開プロジェクト")} description={t("Browse source code and notes from my public repositories.", "公開リポジトリのソースコードと解説をご覧いただけます。")} />
     <ul className="repo-list">
-      <li><Link to={`/systems/${banking.slug}`}>{banking.title} <Arrow /></Link><p>{banking.summary}</p></li>
-      {repos.map(repo => <li key={repo.slug}><Link to={`/systems/${encodeURIComponent(repo.slug)}`}>{repo.title} <Arrow /></Link><p>{repo.description || repo.category}</p></li>)}
+      {repos.map(repo => <li key={repo.slug}><Link to={`/systems/${encodeURIComponent(repo.slug)}`}>{repo.title} <Arrow /></Link><p>{repo.description || repo.category}</p>{repo.url && <a className="source-link" href={repo.url}>GitHub <Arrow diagonal /></a>}</li>)}
     </ul>
-    {state.loading && <p role="status">Loading public repositories…</p>}
-    <a className="text-link" href={githubProfile}>Browse GitHub <Arrow diagonal /></a>
+    {state.loading && <p role="status">{t("Loading public repositories…", "公開リポジトリを読み込んでいます…")}</p>}
+    {state.unavailable && <p role="status">{t("GitHub is unavailable right now. Open my repository list on GitHub to see the projects.", "現在GitHubから取得できません。GitHubのリポジトリ一覧からご覧ください。")}</p>}
+    {!state.loading && !state.unavailable && <p className="repo-count">{t(`${repos.length} public repositories`, `公開リポジトリ ${repos.length} 件`)}</p>}
+    <a className="text-link" href={`${githubProfile}?tab=repositories`}>{t("Browse GitHub", "GitHubを見る")} <Arrow diagonal /></a>
   </section>;
 }
 
 export function Work() {
+  const { t, language } = useLanguage();
   return <>
     <div className="frame page">
-      <Breadcrumb items={[{ label: "Work" }]} />
-      <Chapter label="Selected work" title="What I’ve built."><p>Client websites, product development, and backend engineering. See the problem each project addresses and the work behind it.</p></Chapter>
+      <Breadcrumb items={[{ label: t("Work", "制作実績") }]} />
+      <Chapter label={t("Selected work", "主な制作実績")} title={t("What I’ve built.", "これまで制作したもの")}><p>{t("Client websites, product development, and backend engineering. See the problem each project addresses and the work behind it.", "お客様のウェブサイトからプロダクト開発、バックエンドまで。それぞれの制作で取り組んだ課題をご紹介します。")}</p></Chapter>
       <ProjectGrid heading="h2" projects={[...featuredWork, cases.find(project => project.slug === "trevonev")]} />
       <EngineeringProjects />
     </div>
@@ -76,24 +81,26 @@ export function Work() {
   </>;
 }
 
-function CaseStudy({ project }) {
-  const service = getService(project.service);
+function CaseStudy({ project: source }) {
+  const { t, language } = useLanguage();
+  const project = localProject(source, language);
+  const service = localService(getService(project.service), language);
   return <>
     <article className="frame page">
-      <Breadcrumb items={[{ label: "Work", to: "/systems" }, { label: project.title }]} />
+      <Breadcrumb items={[{ label: t("Work", "制作実績"), to: "/systems" }, { label: project.title }]} />
       <div className="detail-hero">
-        <Chapter label={project.kind} title={project.title}><p>{project.summary}</p><div className="actions"><Button href={project.link} secondary>Visit the project <Arrow diagonal /></Button></div></Chapter>
+        <Chapter label={project.kind} title={project.title}><p>{project.summary}</p><div className="actions"><Button href={project.link} secondary>{t("Visit the project", "プロジェクトを見る")} <Arrow diagonal /></Button></div></Chapter>
         <Diagram caption="Project workflow" labels={project.workflow} />
       </div>
       <div className="section case-columns">
         <div className="case-copy">
-          <section><SectionHeader title="The problem" /><p>{project.problem}</p></section>
-          <section><SectionHeader title="My contribution" /><p>{project.solution}</p></section>
-          <section><SectionHeader title="Evidence" /><p>{project.evidence}</p>{project.note && <Link to={project.note}>Read the engineering note <Arrow /></Link>}</section>
+          <section><SectionHeader title={t("The problem", "課題")} /><p>{project.problem}</p></section>
+          <section><SectionHeader title={t("My contribution", "担当したこと")} /><p>{project.solution}</p></section>
+          <section><SectionHeader title={t("Evidence", "制作内容の確認")} /><p>{project.evidence}</p>{project.note && <Link to={project.note}>{t("Read the engineering note", "技術ノートを読む")} <Arrow /></Link>}</section>
         </div>
-        <aside className="scope-card"><h2>Tools and features</h2><ul className="tag-list">{project.tech.map(item => <li key={item}>{item}</li>)}</ul><ul className="ruled-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul></aside>
+        <aside className="scope-card"><h2>{t("Tools and features", "使用技術と機能")}</h2><ul className="tag-list">{project.tech.map(item => <li key={item}>{item}</li>)}</ul><ul className="ruled-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul></aside>
       </div>
-      <section className="section compact-section space-after"><SectionHeader title="Related service" /><div className="actions"><Link to={service.path}>{service.title} <Arrow /></Link><Button to={service.ctaPath}>Discuss a similar project <Arrow /></Button><Link to="/systems">Browse work</Link></div></section>
+      <section className="section compact-section space-after"><SectionHeader title={t("Related service", "関連サービス")} /><div className="actions"><Link to={service.path}>{service.title} <Arrow /></Link><Button to={service.ctaPath}>{t("Discuss a similar project", "似たプロジェクトを相談する")} <Arrow /></Button><Link to="/systems">{t("Browse work", "制作実績を見る")}</Link></div></section>
     </article>
     <ContactStrip />
   </>;
@@ -132,6 +139,8 @@ function publicUrl(value) {
 }
 
 function Repository({ slug }) {
+  const { t, language } = useLanguage();
+  const ledger = localProject(banking, language);
   const isBanking = slug.toLowerCase() === banking.slug.toLowerCase();
   const [result, setResult] = useState({ loading: true });
   useEffect(() => {
@@ -151,15 +160,15 @@ function Repository({ slug }) {
   const homepage = publicUrl(info?.homepage);
   return <>
     <article className="frame page space-after">
-      <Breadcrumb items={[{ label: "Work", to: "/systems" }, { label: title }]} />
-      <Chapter label="Backend & engineering work" title={title}><p>{isBanking ? banking.summary : info?.description}</p>
-        <div className="actions"><Button href={source} secondary>View source <Arrow diagonal /></Button>{homepage && <Button href={homepage} secondary>Visit the project <Arrow diagonal /></Button>}</div>
+      <Breadcrumb items={[{ label: t("Work", "制作実績"), to: "/systems" }, { label: title }]} />
+      <Chapter label={t("Backend & engineering work", "バックエンド・技術プロジェクト")} title={title}><p>{isBanking ? ledger.summary : info?.description}</p>
+        <div className="actions"><Button href={source} secondary>{t("View source", "ソースコードを見る")} <Arrow diagonal /></Button>{homepage && <Button href={homepage} secondary>{t("Visit the project", "プロジェクトを見る")} <Arrow diagonal /></Button>}</div>
       </Chapter>
-      {isBanking && <Diagram caption="Project workflow" labels={banking.workflow} />}
-      {result.loading && <p role="status">Loading project details…</p>}
-      {result.unavailable && <p role="status">GitHub details are unavailable right now. You can open the source on GitHub.</p>}
+      {isBanking && <Diagram caption="Project workflow" labels={ledger.workflow} />}
+      {result.loading && <p role="status">{t("Loading project details…", "詳細を読み込んでいます…")}</p>}
+      {result.unavailable && <p role="status">{t("GitHub details are unavailable right now. You can open the source on GitHub.", "詳細を読み込めませんでした。ソースコードはGitHubでご覧いただけます。")}</p>}
       {tags.length > 0 && <ul className="tag-list">{[...new Set(tags)].map(item => <li key={item}>{item}</li>)}</ul>}
-      {info?.readmeHtml && <section className="compact-section"><SectionHeader title="Repository documentation" /><ReadingBody html={DOMPurify.sanitize(info.readmeHtml, { FORBID_TAGS: ["h1"], FORBID_ATTR: ["style"] })} /></section>}
+      {info?.readmeHtml && <section className="compact-section"><SectionHeader title={t("Repository documentation", "リポジトリのドキュメント")} /><ReadingBody html={DOMPurify.sanitize(info.readmeHtml, { FORBID_TAGS: ["h1"], FORBID_ATTR: ["style"] })} /></section>}
     </article>
     <ContactStrip />
   </>;
