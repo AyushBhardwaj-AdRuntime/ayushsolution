@@ -1,10 +1,10 @@
-# Ayush Portfolio
+# Ayush Solutions
 
 A Vite and React portfolio with Vercel serverless functions for contact email, GitHub projects, and engineering signals.
 
 ## Local development
 
-Requirements: Node.js and npm.
+Requirements: Node.js 24 and npm.
 
 1. Install the locked dependencies:
 
@@ -12,15 +12,15 @@ Requirements: Node.js and npm.
    npm ci
    ```
 
-2. Copy `.env.example` to `.env.local` and replace the placeholder values you need.
-
-3. Start the Vite application:
+2. Start the Vite application:
 
    ```bash
    npm run dev
    ```
 
-Vite serves the frontend only. The functions under `api/`, including contact email, execute on Vercel. Use the Vercel CLI's `vercel dev` command when local work needs the serverless routes.
+Vite serves the frontend. The contact form posts to `/api/contact`, a Vercel function. For local QA, intercept that request and use synthetic data. A mocked response of `{"success":true,"simulated":true}` shows the test confirmation. An unsuccessful response leaves the brief in the form.
+
+The production build generates route-specific HTML metadata and the sitemap for the service pages, case studies, notes, résumé, and contact pages. Run `npm run build` followed by `npm run preview` to inspect the built site.
 
 ## Environment variables
 
@@ -34,6 +34,7 @@ For production, add the variables in the Vercel project under **Settings → Env
 
 ```bash
 npm test
+npm run test:studio
 npm run build
 ```
 

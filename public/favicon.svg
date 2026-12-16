@@ -1,6 +1,4 @@
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-<rect x="0" y="0" width="200" height="200" rx="44" fill="#1a2f4d"/>
-<circle cx="160" cy="40" r="16" fill="#c8432d"/>
-<text x="67" y="135" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="700" fill="#f5f0e6" text-anchor="middle">A</text>
-<text x="132" y="135" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="700" fill="#a8c99a" text-anchor="middle">B</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="5" fill="#a92820"/>
+  <text x="32" y="41" text-anchor="middle" fill="#f6f2e8" font-family="monospace" font-size="27" letter-spacing="1">AB</text>
 </svg>

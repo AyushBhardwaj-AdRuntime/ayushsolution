@@ -1,4 +1,6 @@
 import nodemailer from 'nodemailer';
+import { contactEmail } from '../src/studio/contact.js';
+import { enquiryErrors, limits, maxPayload } from '../src/studio/enquiry-model.js';
 
 const escapeHtml = (value) =>
   value.replace(/[&<>"']/g, (character) => ({
@@ -18,34 +20,32 @@ export default async function handler(req, res) {
     return res.status(405).json({ message: 'Method not allowed' });
   }
 
-  // Basic payload size protection
-  if (JSON.stringify(req.body).length > 10_000) {
+  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+    return res.status(400).json({ message: 'Invalid input' });
+  }
+  if (JSON.stringify(req.body).length > maxPayload) {
     return res.status(413).json({ message: 'Payload too large' });
   }
 
-  const { name, email, phone, summary, projectTitle } = req.body;
-
-  // Validation
-  if (
-    !name || name.trim().length < 2 || 
-    !email || !email.includes('@') || 
-    !summary || summary.trim().length < 10
-  ) {
+  const { name, email, phone = '', summary, projectTitle = '' } = req.body;
+  if ([name, email, phone, summary, projectTitle].some(value => typeof value !== 'string') ||
+    Object.keys(enquiryErrors({ name, email, phone, summary })).length ||
+    projectTitle.length > limits.projectTitle || /[\r\n]/.test(name + projectTitle)) {
     return res.status(400).json({ message: 'Invalid input' });
   }
 
   const safeName = name.trim();
   const safeEmail = email.trim();
-  const safePhone = phone ? phone.trim() : 'Not provided';
+  const safePhone = phone.trim() || 'Not provided';
   const safeSummary = summary.trim();
-  const safeProjectTitle = projectTitle?.trim() || 'Engage page';
+  const safeProjectTitle = projectTitle.trim() || 'Engage page';
   const htmlName = escapeHtml(safeName);
   const htmlEmail = escapeHtml(safeEmail);
   const htmlPhone = escapeHtml(safePhone);
   const htmlSummary = escapeHtml(safeSummary);
   const htmlProjectTitle = escapeHtml(safeProjectTitle);
   const timestamp = new Date().toLocaleString();
-  const recipient = process.env.CONTACT_RECIPIENT || 'ayushbhardwaj1334@gmail.com';
+  const recipient = process.env.CONTACT_RECIPIENT || contactEmail;
 
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
     return res.status(503).json({
@@ -149,8 +149,8 @@ Reply to: ${safeEmail}
     });
 
     return res.status(200).json({ success: true });
-  } catch (error) {
-    console.error('Email sending failed:', error);
+  } catch {
+    console.error('Contact email delivery failed');
     return res.status(500).json({ message: 'Email failed' });
   }
 }
