@@ -1,0 +1,20 @@
+/* Ink Press foundation: integrate into current Tailwind/CSS setup; only one source of truth. */
+:root {
+  color-scheme: light;
+  --ink-paper:#F6F2E8; --ink-surface:#FFFCF5; --ink-text:#201E1B;
+  --ink-muted:#5F594F; --ink-red:#A92820; --ink-red-hover:#862018;
+  --ink-brass:#BD934E; --ink-brass-text:#795B2C; --ink-line:#D7CEBE;
+  --ink-control-border:#81776A; --ink-dark:#201E1B; --ink-on-dark:#F6F2E8;
+  --ink-on-dark-muted:#D7CEBE; --ink-success:#285D45; --ink-danger:#9A211A;
+  --ink-display:Georgia,"Times New Roman",serif;
+  --ink-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ink-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --ink-xs:4px; --ink-sm:8px; --ink-md:12px; --ink-lg:16px; --ink-xl:24px;
+  --ink-2xl:32px; --ink-3xl:48px; --ink-4xl:64px; --ink-5xl:96px;
+  --ink-gutter:clamp(20px,4.45vw,64px); --ink-section:clamp(56px,8vw,120px);
+  --ink-page:1440px; --ink-prose:68ch; --ink-hero-type:clamp(46px,5.3vw,90px);
+  --ink-h1:clamp(38px,4.5vw,72px); --ink-h2:clamp(30px,3.1vw,52px);
+  --ink-h3:clamp(21px,2vw,30px); --ink-radius:4px; --ink-rule:1px; --ink-hit:44px;
+  --ink-quick:150ms; --ink-enter:380ms; --ink-settle:400ms;
+  --ink-ease:cubic-bezier(.22,1,.36,1);
+}

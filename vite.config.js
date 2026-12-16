@@ -1,19 +1,14 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { studioMetadata } from "./scripts/studio-metadata.mjs";
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), studioMetadata()],
   build: {
     rollupOptions: {
-      external: ['nodemailer'],
       output: {
-        manualChunks: {
-          'vendor-animations': ['gsap', 'framer-motion'],
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-        },
+        manualChunks: { "vendor-react": ["react", "react-dom", "react-router-dom"] },
       },
     },
-    chunkSizeWarningLimit: 1000,
   },
 });

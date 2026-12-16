@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "services": [
+    {
+      "slug": "websites",
+      "number": "01",
+      "title": "Websites & landing pages",
+      "h1": "A website that turns interest into enquiries.",
+      "fit": "For service businesses, shops, and founders that need one clear place to explain what they do.",
+      "problem": "Visitors should be able to understand the offer and contact you without digging through the site.",
+      "deliverables": [
+        "Service and landing pages",
+        "Enquiry forms and clear calls to action",
+        "Responsive layouts and analytics setup"
+      ],
+      "examples": [
+        "A landing page for a new offer",
+        "A multi-page local business site",
+        "A redesign for a site that isn't bringing in enquiries"
+      ],
+      "steps": [
+        "Choose the main visitor action",
+        "Build pages around it",
+        "Test the full enquiry path"
+      ],
+      "diagram": [
+        "Find service",
+        "See proof",
+        "Send enquiry"
+      ],
+      "proof": "linealedge",
+      "related": [
+        "visibility",
+        "web-apps"
+      ],
+      "faq": [
+        {
+          "question": "Can you redesign my current site?",
+          "answer": "Yes. We’ll first review what should stay and which links need to carry over."
+        },
+        {
+          "question": "Can I edit it myself?",
+          "answer": "If you need regular edits, tell me what changes. We’ll agree on an editing setup before building."
+        }
+      ],
+      "path": "/services/websites",
+      "ctaPath": "/engage?service=websites"
+    },
+    {
+      "slug": "web-apps",
+      "number": "02",
+      "title": "Custom apps & portals",
+      "h1": "Build a tool around the way your team works.",
+      "fit": "For businesses that need a portal or internal workflow off-the-shelf software doesn’t cover.",
+      "problem": "Pick one task people do repeatedly. Give them a screen that makes it easier to finish and check.",
+      "deliverables": [
+        "Browser-based customer or staff portals",
+        "Booking and request workflows",
+        "Role-based views and integrations where scoped"
+      ],
+      "examples": [
+        "A booking portal",
+        "An internal approval tool",
+        "A customer progress tracker"
+      ],
+      "steps": [
+        "Map users and permissions",
+        "Build one full workflow",
+        "Test and hand over"
+      ],
+      "diagram": [
+        "Request",
+        "Review",
+        "Resolve"
+      ],
+      "proof": "mockhire",
+      "related": [
+        "dashboards",
+        "restaurant-tools"
+      ],
+      "faq": [
+        {
+          "question": "Does this include a native mobile app?",
+          "answer": "This page covers web apps. Mention an app-store release in your brief so it can be scoped separately."
+        },
+        {
+          "question": "Can it connect to my current tools?",
+          "answer": "Share what you already use. We’ll check exports or integrations before proposing a build."
+        }
+      ],
+      "path": "/services/web-apps",
+      "ctaPath": "/engage?service=web-apps"
+    },
+    {
+      "slug": "dashboards",
+      "number": "03",
+      "title": "Dashboards & reporting",
+      "h1": "See what’s happening without chasing spreadsheets.",
+      "fit": "For owners and teams assembling sales, bookings, or branch activity by hand.",
+      "problem": "Answer the questions you check every week and make the records behind each number easy to find.",
+      "deliverables": [
+        "Owner and staff views for agreed metrics",
+        "Date, status, or location filters",
+        "Exports and recurring updates where scoped"
+      ],
+      "examples": [
+        "Daily sales and outstanding payments",
+        "Bookings and capacity by location",
+        "Enquiry pipeline status"
+      ],
+      "steps": [
+        "Agree on the questions",
+        "Define each data source",
+        "Check figures against source records"
+      ],
+      "diagram": [
+        "Collect",
+        "Reconcile",
+        "Report"
+      ],
+      "proof": null,
+      "related": [
+        "billing",
+        "web-apps"
+      ],
+      "faq": [
+        {
+          "question": "Can we start with spreadsheets?",
+          "answer": "Yes, if the data is usable. We’ll check gaps, duplicates, and who updates it."
+        },
+        {
+          "question": "Will data update instantly?",
+          "answer": "That depends on the source. We’ll agree on a practical refresh schedule first."
+        }
+      ],
+      "path": "/services/dashboards",
+      "ctaPath": "/engage?service=dashboards"
+    },
+    {
+      "slug": "billing",
+      "number": "04",
+      "title": "Billing & operations",
+      "h1": "Keep orders, receipts, and payments in one place.",
+      "fit": "For walk-in and repeat businesses that need a simpler counter workflow.",
+      "problem": "Give staff one clear path from recording an order to issuing a receipt and finding it later.",
+      "deliverables": [
+        "Order entry and customer lookup",
+        "Payment-status tracking and approved receipt fields",
+        "Daily summaries and exports where scoped"
+      ],
+      "examples": [
+        "A counter billing tool",
+        "Repeat-customer order history",
+        "An order and pickup tracker"
+      ],
+      "steps": [
+        "Follow an order from arrival to handoff",
+        "Confirm receipt fields and devices",
+        "Test with dummy orders"
+      ],
+      "diagram": [
+        "Create order",
+        "Issue receipt",
+        "Find order"
+      ],
+      "proof": null,
+      "related": [
+        "dashboards",
+        "restaurant-tools"
+      ],
+      "faq": [
+        {
+          "question": "Will it work with my printer or POS?",
+          "answer": "Share the brand and model. Compatibility and any integration need a separate check."
+        },
+        {
+          "question": "Does it automatically file taxes or collect payments?",
+          "answer": "No. Payment status is different from payment processing or filing taxes. Tell me if either is in scope."
+        }
+      ],
+      "path": "/services/billing",
+      "ctaPath": "/engage?service=billing"
+    },
+    {
+      "slug": "restaurant-tools",
+      "number": "05",
+      "title": "Restaurant websites & tools",
+      "h1": "Make it easier to see the menu, book, or order.",
+      "fit": "For cafés, restaurants, and takeaway businesses that want customers to take a clear next step.",
+      "problem": "Start with the action guests need most: see the menu, get directions, request a table, or ask about takeaway.",
+      "deliverables": [
+        "Mobile-first menus, locations, and hours",
+        "Menu and reservation enquiries",
+        "Optional staff views, scoped separately"
+      ],
+      "examples": [
+        "A QR menu with an editable menu page",
+        "A café website with a reservation request",
+        "A takeaway enquiry flow"
+      ],
+      "steps": [
+        "Choose one guest action",
+        "Test on phones with real menu content",
+        "Check who answers and how"
+      ],
+      "diagram": [
+        "Find menu",
+        "Send request",
+        "Staff follows up"
+      ],
+      "proof": null,
+      "related": [
+        "websites",
+        "billing"
+      ],
+      "faq": [
+        {
+          "question": "Can I keep my POS or delivery partner?",
+          "answer": "Yes, if the scopes don’t conflict. Connecting systems depends on what each provider supports."
+        },
+        {
+          "question": "Does a reservation request guarantee a table?",
+          "answer": "No. A request needs staff confirmation unless live availability is explicitly included."
+        }
+      ],
+      "path": "/services/restaurant-tools",
+      "ctaPath": "/engage?service=restaurant-tools"
+    },
+    {
+      "slug": "visibility",
+      "number": "06",
+      "title": "Online presence & maintenance",
+      "h1": "Help customers find you and keep your site up to date.",
+      "fit": "For local businesses whose website, services, and business listings are out of sync.",
+      "problem": "Keep the information people search for accurate and make it easy to contact the business.",
+      "deliverables": [
+        "Business profile and website review",
+        "On-page search basics and agreed analytics",
+        "Ongoing fixes and updates under a separate scope"
+      ],
+      "examples": [
+        "Fix inconsistent opening hours",
+        "Improve thin service pages and broken contact links",
+        "Set up a routine for website upkeep"
+      ],
+      "steps": [
+        "Check the information people see",
+        "Fix gaps and broken paths",
+        "Review changes and agree on upkeep"
+      ],
+      "diagram": [
+        "Check information",
+        "Fix gaps",
+        "Review results"
+      ],
+      "proof": null,
+      "related": [
+        "websites",
+        "dashboards"
+      ],
+      "faq": [
+        {
+          "question": "Can you guarantee first place in search?",
+          "answer": "No. This work focuses on accurate information, a useful site, and measurable changes where tracking is configured."
+        },
+        {
+          "question": "Are ads or social media management included?",
+          "answer": "Not by default. Mention any support beyond the website or business profile in your brief."
+        }
+      ],
+      "path": "/services/visibility",
+      "ctaPath": "/engage?service=visibility"
+    }
+  ]
+}

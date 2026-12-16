@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "jest --passWithNoTests"
+    "test": "jest --passWithNoTests",
+    "test:studio": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.17",
